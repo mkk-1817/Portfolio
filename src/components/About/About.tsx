@@ -16,7 +16,7 @@ export function About() {
             <h3>Education:</h3>
             <h4> M.Sc Decision and Computing Sciences</h4>
             <p>Coimbatore Institute of Technology, Coimbatore | Nov 2021 - Present</p>
-            <p>8.56 CGPA</p>
+            <p>8.51 CGPA</p>
           </div>
         </ScrollAnimation>
 
