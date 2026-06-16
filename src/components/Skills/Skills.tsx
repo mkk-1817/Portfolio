@@ -18,6 +18,7 @@ import angularIcon from "../../assets/angular-icon.svg";
 import nodeIcon from "../../assets/node-icon.svg";
 import flaskIcon from "../../assets/flask-icon.svg";
 import fastApiIcon from "../../assets/fastapi-icon.svg";
+import dotnetIcon from "../../assets/dotnet-icon.svg";
 import ScrollAnimation from "react-animate-on-scroll";
 
 export function Skills() {
@@ -40,6 +41,7 @@ export function Skills() {
             { img: fastApiIcon, name: "FastAPI" },
             { img: flaskIcon, name: "Flask" },
             { img: java, name: "Java" },
+            { img: dotnetIcon, name: ".NET" },
         ],
         "Data Science & AI": [
             { img: python, name: "Python" },

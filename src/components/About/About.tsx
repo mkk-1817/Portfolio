@@ -15,8 +15,10 @@ export function About() {
           <div className="education">
             <h3>Education:</h3>
             <h4> M.Sc Decision and Computing Sciences</h4>
-            <p>Coimbatore Institute of Technology, Coimbatore | Nov 2021 - Present</p>
-            <p>8.51 CGPA</p>
+            <p>Coimbatore Institute of Technology, Coimbatore | Nov 2021 - May 2026</p>
+            <p>CGPA
+
+              : <strong>8.63</strong></p>
           </div>
         </ScrollAnimation>
 
@@ -26,7 +28,7 @@ export function About() {
             <h3>Leadership & Activities:</h3>
 
             <h4>Placement Coordinator</h4>
-            <p className="date">2025 - Present</p>
+            <p className="date">2025 - 2026</p>
             <p>Facilitated communication between corporate recruiters and the department, ensuring seamless execution of placement drives.</p>
 
             <h4 style={{ marginTop: '2rem' }}>Hackathons & Certifications</h4>

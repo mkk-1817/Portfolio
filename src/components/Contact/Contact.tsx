@@ -3,7 +3,6 @@ import emailIcon from "../../assets/email-icon.svg";
 import phoneIcon from "../../assets/phone-icon.svg"
 
 
-
 export function Contact() {
 
   return (
@@ -15,12 +14,12 @@ export function Contact() {
       </header>
       <div className="contacts">
         <div>
-          <a href="mailto:karthikkrishna230104@gmail.com"><img src={emailIcon} alt="Email" /></a>
-          <a href="mailto:karthikkrishna230104@gmail.com">karthikkrishna230104@gmail.com</a>
+          <a href={`mailto:${process.env.REACT_APP_EMAIL_ADDRESS}`}><img src={emailIcon} alt="Email" /></a>
+          <a href={`mailto:${process.env.REACT_APP_EMAIL_ADDRESS}`}>{process.env.REACT_APP_EMAIL_ADDRESS}</a>
         </div>
         <div>
-          <a href="tel:+919092723034"><img src={phoneIcon} alt="Phone No" /></a>
-          <a href="tel:+91909273034"> +91 9092723034</a>
+          <a href={`tel:${process.env.REACT_APP_PHONE_NUMBER}`}><img src={phoneIcon} alt="Phone No" /></a>
+          <a href={`tel:${process.env.REACT_APP_PHONE_NUMBER}`}>{process.env.REACT_APP_PHONE_NUMBER}</a>
         </div>
       </div>
     </Container>

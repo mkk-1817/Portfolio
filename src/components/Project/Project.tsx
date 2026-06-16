@@ -3,20 +3,29 @@ import githubIcon from "../../assets/github.svg"
 // import DownloadApp from '../../assets/download.webp'
 import externalLink from "../../assets/external-link.svg"
 import ScrollAnimation from "react-animate-on-scroll";
+import { link } from "fs";
 
 
 export function Project() {
 
   const workingOn = {
-    title: "SkillSync AI: Precision Hiring Powered by AI",
-    description: "RAG-powered framework processing 50+ resumes/minute with 95% parsing accuracy, reducing manual screening time by 70%. Implemented a scalable full-stack architecture using Next.js and FastAPI, leveraging Google Vertex AI for advanced semantic search and Firestore for real-time candidate data management.",
-    tech: ["NextJs", "Python FastAPI", "Google Firestore", "Google Cloud Storage", "Google Vertex AI"],
-    github: "https://github.com/mkk-1817/skill-sync-ai",
+    title: "ValueKonnect AI: Automated Daily Finance AI Newspaper",
+    description: "ValueKonnect AI transforms financial news into personalized daily newspapers using Gen AI and ML. It aggregates articles, extracts sentiment scores, and generates concise, actionable insights—including Nifty50 trends and top stock picks—for investors and traders.",
+    tech: ["FastAPI", "React", "Firebase", "GCP", "Vertex AI"],
+    github: "",
     link: "",
     icon: "code"
-  }
+  };
 
   const projects = [
+    {
+      title: "SkillSync AI: Precision Hiring Powered by AI",
+      description: "RAG-powered framework processing 50+ resumes/minute with 95% parsing accuracy, reducing manual screening time by 70%. Implemented a scalable full-stack architecture using Next.js and FastAPI, leveraging Google Vertex AI for advanced semantic search and Firestore for real-time candidate data management.",
+      tech: ["NextJs", "Python FastAPI", "Google Firestore", "Google Cloud Storage", "Google Vertex AI"],
+      github: "https://github.com/mkk-1817/skill-sync-ai",
+      link: "",
+      icon: "code"
+    },
     {
       title: "Digital Land Registry Application",
       description: "Developed a secure full-stack Digital Land Registry web application featuring user authentication, admin verification, real-time auctions, and algorithmic enhancements—including Greedy, Dynamic Programming, and Divide & Conquer—for optimized performance, alongside HMAC-SHA256-based document integrity and ownership security.",
@@ -48,14 +57,6 @@ export function Project() {
       github: "https://github.com/mkk-1817/Netflix-clone",
       link: "",
       icon: "folder"
-    },
-    {
-      title: "HR Analytics",
-      description: "A comprehensive HR Analytics project leveraging Excel, Python (EDA), and Power BI to uncover insights and drive data-informed talent management strategies.",
-      tech: ["Python", "Excel", "Power BI"],
-      github: "https://github.com/mkk-1817/HR-Analytics",
-      link: "",
-      icon: "code"
     },
     {
       title: "Youtube Comments Analysis",

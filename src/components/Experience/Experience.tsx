@@ -4,9 +4,15 @@ import ScrollAnimation from "react-animate-on-scroll";
 export function Experience() {
     const experiences = [
         {
+            role: "Trainee Software Engineer",
+            company: "Merit Data and Technology",
+            date: "Jan 2026 - Present",
+            location: "Chennai, India"
+        },
+        {
             role: "Project Management Intern",
             company: "Prediscan MedTech (Remote)",
-            date: "Present",
+            date: "Dec 2025 - May 2026",
             location: "Chennai, India"
         },
         {

@@ -26,7 +26,7 @@ export function Footer() {
           <img src={githubIcon} alt="GitHub" />
         </a>
         <a
-          href="https://api.whatsapp.com/send/?phone=%2B919092723034&text=Hello+Vinayak+I+found+your+contact+through+portfolio+site.%0A%0A"
+          href={`https://api.whatsapp.com/send/?phone=${process.env.REACT_APP_PHONE_NUMBER?.replace('+', '%2B')}&text=Hello+Karthik+I+found+your+contact+through+portfolio+site.%0A%0A`}
           target="_blank"
           rel="noreferrer"
         >
