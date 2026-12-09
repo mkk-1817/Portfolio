@@ -1,50 +1,35 @@
-import { Container } from "./styles";
-import KarthikKrishna from "../../assets/KarthikKrishnaFinal.png";
-import ScrollAnimation from "react-animate-on-scroll";
+import { Container } from './styles';
+import portrait from '../../assets/portrait.webp';
 
 export function About() {
   return (
-    <Container id="about">
+    <Container id="about" aria-labelledby="about-title">
       <div className="about-text">
-        {/* @ts-ignore */}
-        <ScrollAnimation animateIn="fadeInUp">
-          <h2>About me</h2>
-        </ScrollAnimation>
-        {/* @ts-ignore */}
-        <ScrollAnimation animateIn="fadeInUp" delay={0.4 * 1000}>
-          <div className="education">
-            <h3>Education:</h3>
-            <h4> M.Sc Decision and Computing Sciences</h4>
-            <p>Coimbatore Institute of Technology, Coimbatore | Nov 2021 - May 2026</p>
-            <p>CGPA
-
-              : <strong>8.63</strong></p>
-          </div>
-        </ScrollAnimation>
-
-        {/* @ts-ignore */}
-        <ScrollAnimation animateIn="fadeInUp" delay={0.6 * 1000}>
-          <div className="leadership">
-            <h3>Leadership & Activities:</h3>
-
+        <h2 id="about-title">A little about me</h2>
+        <p className="bio">I’m a full-stack developer with an integrated M.Sc. in Decision and Computing Sciences from Coimbatore Institute of Technology. I build web applications, connect AI and retrieval systems to real workflows, and develop cloud backends.</p>
+        <div className="info-card">
+          <h3>Education</h3>
+          <h4>M.Sc. Decision and Computing Sciences</h4>
+          <p className="meta">Coimbatore Institute of Technology · 2021–2026 · Completed</p>
+          <div className="cgpa-badge"><span>CGPA:</span> <strong>8.63 / 10</strong></div>
+        </div>
+        <div className="info-card">
+          <h3>Leadership & achievements</h3>
+          <div className="activity-item">
             <h4>Placement Coordinator</h4>
-            <p className="date">2025 - 2026</p>
-            <p>Facilitated communication between corporate recruiters and the department, ensuring seamless execution of placement drives.</p>
-
-            <h4 style={{ marginTop: '2rem' }}>Hackathons & Certifications</h4>
-            <p><strong>Top 10 Finalist</strong> - Hyperverge & SenseAI Hackathon (2025)</p>
-            <p><strong>Selected Participant</strong> - redBus Data Decode Hackathon (2025)</p>
-            <p><strong>Lean Six Sigma Yellow Belt</strong> - Grant Thornton (Pragyan 23)</p>
+            <p className="meta">2025–2026</p>
+            <p>Facilitated high-volume recruitment drives and coordinated between hiring partners and the department.</p>
           </div>
-        </ScrollAnimation>
-
+          <ul className="achievements-list">
+            <li className="achievement-pill"><strong className="pill-badge">Top 10 finalist</strong><span>Hyperverge & SenseAI Hackathon (2025) — real-time multilingual AI feedback</span></li>
+            <li className="achievement-pill"><strong className="pill-badge">Selected</strong><span>redBus Data Decode Hackathon (2025) — 15-day demand forecasting ML</span></li>
+            <li className="achievement-pill"><strong className="pill-badge">Certified</strong><span>Lean Six Sigma Yellow Belt — Grant Thornton (Pragyan 23)</span></li>
+          </ul>
+        </div>
       </div>
       <div className="about-image">
-        {/* @ts-ignore */}
-        <ScrollAnimation animateIn="fadeInUp" delay={0.2 * 1000}>
-          <img src={KarthikKrishna} alt="Karthik Krishna" />
-        </ScrollAnimation>
+        <div className="image-wrapper"><img src={portrait} width={840} height={982} alt="Karthik Krishna" loading="lazy" decoding="async" /></div>
       </div>
     </Container>
-  )
+  );
 }

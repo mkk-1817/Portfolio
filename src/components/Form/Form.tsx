@@ -1,92 +1,109 @@
 import { Container, ContainerSucces } from './styles'
 import { useForm, ValidationError } from '@formspree/react'
 import { toast, ToastContainer } from 'react-toastify'
-import ReCAPTCHA from 'react-google-recaptcha'
 import { useEffect, useState } from 'react'
 import validator from 'validator'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 export function Form() {
-  const [state, handleSubmit] = useForm('xknkpqry')
-  const [validEmail, setValidEmail] = useState(false)
-  const [isHuman, setIsHuman] = useState(false)
-  const [message, setMessage] = useState('')
+  const reducedMotion = useReducedMotion();
+  const formspreeKey = process.env.REACT_APP_FORMSPREE_ID || 'xknkpqry';
+  const [state, handleSubmit] = useForm(formspreeKey);
+  const [validEmail, setValidEmail] = useState(false);
+  const [name, setName] = useState('');
+  const [message, setMessage] = useState('');
+
   function verifyEmail(email: string) {
     if (validator.isEmail(email)) {
-      setValidEmail(true)
+      setValidEmail(true);
     } else {
-      setValidEmail(false)
+      setValidEmail(false);
     }
   }
+
   useEffect(() => {
     if (state.succeeded) {
-      toast.success('Email successfully sent!', {
+      toast.success('Message successfully sent! I will get back to you soon.', {
         position: toast.POSITION.BOTTOM_LEFT,
         pauseOnFocusLoss: false,
         closeOnClick: true,
         hideProgressBar: false,
         toastId: 'succeeded',
-      })
+      });
     }
-  })
+  }, [state.succeeded]);
+
   if (state.succeeded) {
     return (
       <ContainerSucces>
         <h3>Thanks for getting in touch!</h3>
+        <p style={{ color: 'var(--text-secondary)', fontSize: '1.6rem' }}>
+          Your message has been received. I will respond to you shortly.
+        </p>
         <button
           onClick={() => {
-            window.scrollTo({ top: 0, behavior: 'smooth' })
+            window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
           }}
         >
-          Back to the top
+          Back to Top
         </button>
         <ToastContainer />
       </ContainerSucces>
-    )
+    );
   }
+
   return (
     <Container>
-      <h2>Get in touch using the form</h2>
+      <h2>Send Me a Message</h2>
       <form onSubmit={handleSubmit}>
+        <label htmlFor="name">Your name</label>
         <input
-          placeholder="Email"
+          placeholder="Your Name"
+          id="name"
+          type="text"
+          name="name"
+          autoComplete="name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+        />
+        <ValidationError prefix="Name" field="name" errors={state.errors} />
+
+        <label htmlFor="email">Email address</label>
+        <input
+          placeholder="Your Email"
           id="email"
           type="email"
           name="email"
-          onChange={(e) => {
-            verifyEmail(e.target.value)
-          }}
+          autoComplete="email"
+          onChange={(e) => verifyEmail(e.target.value)}
           required
         />
         <ValidationError prefix="Email" field="email" errors={state.errors} />
+
+        <label htmlFor="message">Message</label>
         <textarea
           required
-          placeholder="Send a message to get started."
+          placeholder="How can I help you? Leave a message about your project or opportunity..."
           id="message"
           name="message"
-          onChange={(e) => {
-            setMessage(e.target.value)
-          }}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
         />
         <ValidationError
           prefix="Message"
           field="message"
           errors={state.errors}
         />
-        {/* @ts-ignore */}
-        <ReCAPTCHA
-          sitekey="6Lfj9NYfAAAAAP8wPLtzrsSZeACIcGgwuEIRvbSg"
-          onChange={(e) => {
-            setIsHuman(true)
-          }}
-        ></ReCAPTCHA>
+
         <button
           type="submit"
-          disabled={state.submitting || !validEmail || !message || !isHuman}
+          disabled={state.submitting || !validEmail || !message.trim() || !name.trim()}
         >
-          Submit
+          {state.submitting ? 'Sending...' : 'Send Message'}
         </button>
       </form>
       <ToastContainer />
     </Container>
-  )
+  );
 }

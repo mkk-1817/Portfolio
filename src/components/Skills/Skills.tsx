@@ -19,7 +19,7 @@ import nodeIcon from "../../assets/node-icon.svg";
 import flaskIcon from "../../assets/flask-icon.svg";
 import fastApiIcon from "../../assets/fastapi-icon.svg";
 import dotnetIcon from "../../assets/dotnet-icon.svg";
-import ScrollAnimation from "react-animate-on-scroll";
+import ScrollAnimation from "../Reveal";
 
 export function Skills() {
     const [activeTab, setActiveTab] = useState("Frontend");
@@ -69,12 +69,29 @@ export function Skills() {
                 {/* Navigation Tabs */}
                 {/* @ts-ignore */}
                 <ScrollAnimation animateIn="fadeInUp">
-                    <div className="skills-nav">
+                <div className="skills-nav" role="tablist" aria-label="Skill categories">
                         {Object.keys(skillsData).map((category) => (
                             <button
                                 key={category}
+                                id={`tab-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                                type="button"
+                                role="tab"
+                                aria-selected={activeTab === category}
+                                aria-controls="skills-panel"
+                                tabIndex={activeTab === category ? 0 : -1}
                                 className={`skill-tab ${activeTab === category ? "active" : ""}`}
                                 onClick={() => setActiveTab(category)}
+                                onKeyDown={(event) => {
+                                    const categories = Object.keys(skillsData);
+                                    const currentIndex = categories.indexOf(category);
+                                    const nextIndex = event.key === 'ArrowRight' ? (currentIndex + 1) % categories.length : event.key === 'ArrowLeft' ? (currentIndex - 1 + categories.length) % categories.length : -1;
+                                    if (nextIndex >= 0) {
+                                        event.preventDefault();
+                                        const nextCategory = categories[nextIndex];
+                                        setActiveTab(nextCategory);
+                                        document.getElementById(`tab-${nextCategory.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`)?.focus();
+                                    }
+                                }}
                             >
                                 {category}
                             </button>
@@ -83,7 +100,7 @@ export function Skills() {
                 </ScrollAnimation>
 
                 {/* Skills Grid */}
-                <div className="skills-grid" key={activeTab}>
+                <div className="skills-grid" id="skills-panel" role="tabpanel" aria-labelledby={`tab-${activeTab.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} key={activeTab}>
                     {/* @ts-ignore */}
                     {skillsData[activeTab].map((skill, index) => (
                         <div className="skill-card" key={skill.name} style={{ animationDelay: `${index * 100}ms` }}>

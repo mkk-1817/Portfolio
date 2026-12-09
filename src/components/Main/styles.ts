@@ -1,24 +1,9 @@
 import styled from "styled-components";
 
 export const Container = styled.main`
-  position: relative;
-  z-index: 0;
-  padding: 0 15rem;
-  overflow-x: hidden;
-  #tsparticles{
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-  }
-
-  @media (max-width: 990px){
-    padding: 0 5rem;
-  }
-
-  @media(max-width: 480px){
-    padding: 0 2rem;
-  }
-`
+  width: min(100% - 6rem, 118rem);
+  margin-inline: auto;
+  &:focus { outline: none; }
+  section[id] { scroll-margin-top: 10rem; }
+  @media (max-width: 600px) { width: min(100% - 3.2rem, 118rem); }
+`;
