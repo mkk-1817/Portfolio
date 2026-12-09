@@ -17,8 +17,8 @@ export function Hero() {
     <Container id="home" aria-labelledby="hero-title">
       <div className="hero-text">
         <p className="eyebrow"><span /> Full-stack developer · AI & data</p>
-        <h1 id="hero-title">I build useful software, from idea to deployment.</h1>
-        <p className="description">I’m Karthik Krishna, a software engineer who turns complex workflows into clear web products, data tools, and practical AI features.</p>
+        <h1 id="hero-title">Karthik Krishna M</h1>
+        <p className="description">I build useful software, from idea to deployment: web products, data tools, and practical AI features.</p>
         <div className="primary-actions">
           <NavHashLink smooth={!reducedMotion} to="#project" className="button primary">Explore selected work <span aria-hidden="true">↘</span></NavHashLink>
           <NavHashLink smooth={!reducedMotion} to="#contact" className="button secondary">Let’s talk</NavHashLink>
