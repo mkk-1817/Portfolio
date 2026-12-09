@@ -16,9 +16,9 @@ export function Hero() {
   return (
     <Container id="home" aria-labelledby="hero-title">
       <div className="hero-text">
-        <p className="eyebrow"><span /> Full-stack developer · AI & data</p>
+        <p className="eyebrow"><span /> Software engineer · freelance projects</p>
         <h1 id="hero-title">Karthik Krishna M</h1>
-        <p className="description">I build useful software, from idea to deployment: web products, data tools, and practical AI features.</p>
+        <p className="description">Alongside my software engineering role, I take on freelance projects for startups and small businesses, building web apps, data tools, and practical AI features from first version through deployment.</p>
         <div className="primary-actions">
           <NavHashLink smooth={!reducedMotion} to="#project" className="button primary">Explore selected work <span aria-hidden="true">↘</span></NavHashLink>
           <NavHashLink smooth={!reducedMotion} to="#contact" className="button secondary">Let’s talk</NavHashLink>
