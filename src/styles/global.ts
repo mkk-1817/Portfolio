@@ -2,14 +2,14 @@ import { createGlobalStyle } from "styled-components";
 
 export const GlobalStyle = createGlobalStyle`
   :root {
-    --page: #f6f4ef;
-    --surface: #fffefa;
-    --surface-muted: #eeece5;
-    --text-primary: #1c2523;
-    --text-secondary: #56635e;
-    --accent: #b94d32;
-    --accent-contrast: #fffefa;
-    --border: #d9d8cf;
+    --page: #f3f0e5;
+    --surface: #fffdf5;
+    --surface-muted: #e9e4d3;
+    --text-primary: #203a2e;
+    --text-secondary: #657369;
+    --accent: #b84236;
+    --accent-contrast: #fffaf0;
+    --border: #d5cfbd;
     --icon-filter: none;
     --shadow: 0 1.6rem 4rem rgba(37, 43, 39, .07);
     --transition: 180ms ease;
@@ -17,14 +17,14 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   :root.dark {
-    --page: #151a19;
-    --surface: #1d2422;
-    --surface-muted: #242c29;
-    --text-primary: #f1f0e9;
-    --text-secondary: #b6c0b9;
-    --accent: #e18a69;
-    --accent-contrast: #1d2422;
-    --border: #39433f;
+    --page: #151d19;
+    --surface: #1f2b24;
+    --surface-muted: #29372e;
+    --text-primary: #f1eee2;
+    --text-secondary: #b6bcae;
+    --accent: #e07161;
+    --accent-contrast: #1f2b24;
+    --border: #3c4a40;
     --icon-filter: brightness(0) invert(1);
     --shadow: 0 1.6rem 4rem rgba(0, 0, 0, .18);
   }

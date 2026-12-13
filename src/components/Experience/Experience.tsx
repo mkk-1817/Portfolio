@@ -12,7 +12,7 @@ export function Experience() {
                 "Developing scalable, data-driven web applications and modern enterprise software systems.",
                 "Collaborating with cross-functional teams to engineer maintainable full-stack features and API integrations."
             ],
-            skills: ["Full Stack", "Data Engineering", "Web Apps"]
+            skills: ["Full Stack", "Web Apps"]
         },
         {
             role: "Project Management Intern",
@@ -34,7 +34,7 @@ export function Experience() {
                 "Created interactive prototype dashboards using Streamlit, reducing demo preparation time by 40% and facilitating 15+ client presentations.",
                 "Optimized public-facing website with React and Vite, improving Lighthouse performance score by 25 points and reducing load time by 1.5s."
             ],
-            skills: ["React", "Vite", "Streamlit", "Python", "Lighthouse Optimization"]
+            skills: ["React", "Vite", "Streamlit", "Python"]
         },
         {
             role: "Product Engineer Intern",

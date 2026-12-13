@@ -9,7 +9,7 @@ export const Container = styled.footer`
   .social-media { display: flex; align-items: center; gap: 1rem; }
   .social-media a { display: grid; width: 3.6rem; height: 3.6rem; place-items: center; border: 1px solid var(--border); border-radius: 50%; }
   .social-media a:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .social-media img { width: 1.7rem; height: 1.7rem; }
+  .social-media img { width: 1.9rem; height: 1.9rem; object-fit: contain; filter: none; }
   @media (max-width: 700px) {
     width: min(100% - 3.2rem, 118rem); flex-direction: column; padding: 2.4rem 0; text-align: center;
   }

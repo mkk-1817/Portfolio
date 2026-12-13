@@ -22,7 +22,7 @@ export const Container = styled.section`
   .social-media { display: flex; gap: 1.6rem; margin-top: 2.6rem; }
   .social-media a { display: grid; width: 3.6rem; height: 3.6rem; place-items: center; border: 1px solid var(--border); border-radius: 50%; }
   .social-media a:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .social-media img { width: 1.7rem; height: 1.7rem; filter: var(--icon-filter, none); }
+  .social-media img { width: 1.9rem; height: 1.9rem; object-fit: contain; filter: none; }
   .hero-image { position: relative; justify-self: end; width: min(100%, 46rem); }
   .hero-image::before { content: ''; position: absolute; z-index: -1; inset: 12% -8% -8% 14%; background: var(--surface-muted); border-radius: 46% 46% .8rem .8rem; }
   .hero-image img { display: block; width: 100%; height: auto; object-fit: contain; }
